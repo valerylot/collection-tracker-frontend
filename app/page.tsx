@@ -8,8 +8,8 @@ export default async function Home() {
 
 
   return (
-    <main>
-      <h1>Val's Trip Collection</h1>
+    <main className="mx-auto">
+      <h1 className="text-4xl text-sky-700 font-bold my-5 text-center ">Val's Trip Collection</h1>
       <TripList trips={trips} />
     </main>
   );

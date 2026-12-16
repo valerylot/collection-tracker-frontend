@@ -8,25 +8,30 @@ interface TripCardProps {
     country: string;
     days: number;
     hasVisited: boolean;
+    onToggle: () => void;
 }
 
-const TripCard = ({ id, city, country, days, hasVisited }: TripCardProps) => {
+const TripCard = ({ id, city, country, days, hasVisited, onToggle }: TripCardProps) => {
+
+
     return (
         /* this creates a card for each city */
-            <Card>
-                <CardHeader>
-                    <CardTitle>
-                        {city}, {country}
-                    </CardTitle>
-                </CardHeader>
+        <Card className="w-100 h-50 flex flex-col justify-between">
+            <CardHeader>
+                <CardTitle className="font-bold text-3xl">
+                    {city}, {country}
+                </CardTitle>
+            </CardHeader>
 
-                <CardContent>
-                    <p>{days}</p>
-                    <p>{hasVisited ? "Yes" : "No"}</p>
-                    <Button>Visited</Button>
-                    <Button variant={"destructive"}>Delete</Button>
-                </CardContent>
-            </Card>
+            <CardContent>
+                <p className="text-lg">Duration of Trip: <span className="font-semibold"> {days} days</span></p>
+                <p className="text-lg">Already Visited? <span className="font-semibold">{hasVisited ? "Yes" : "No"}</span></p>
+                <div className="flex justify-between">
+                    <Button onClick={onToggle} className={`h-10 font-bold ${hasVisited === true ? "bg-amber-600" : "bg-blue-500"}`}>{hasVisited ? "Mark As Not Visited" : "Mark As Visited"}</Button>
+                    <Button variant={"destructive"} className="h-10 font-bold">Delete</Button>
+                </div>
+            </CardContent>
+        </Card>
     )
 }
 
