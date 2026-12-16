@@ -12,6 +12,7 @@ interface TripCardProps {
 
 const TripCard = ({ id, city, country, days, hasVisited }: TripCardProps) => {
     return (
+        /* this creates a card for each city */
             <Card>
                 <CardHeader>
                     <CardTitle>

@@ -15,6 +15,7 @@ const AddTripForm = () => {
 
     const router = useRouter();
 
+    //this function is what will run when the form button is pressed
     const handleSubmit = async (event: FormEvent<HTMLFormElement>):Promise<void> => {
         event.preventDefault();
 
@@ -28,6 +29,7 @@ const AddTripForm = () => {
         try {
             const savedTrip = await addTrip(trip);
 
+            //this re-routes to the homepage with the updated list and clears the form when you go back to the add page
             router.push("/");
             setCity("");
             setCountry("");

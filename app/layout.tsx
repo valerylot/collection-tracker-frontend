@@ -24,11 +24,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        
-        <nav>
-          <Link href="/">Home</Link>
-          <Link href="/add">Add</Link>
+      <body className="min-h-full flex flex-col m-5">
+        {/* this is the nav in the root layout so it appears on all pages consistently */}
+        <nav className="text-xl flex gap-5">
+          <Link href="/" className="hover:text-sky-500">Home</Link>
+          <Link href="/add" className="hover:text-sky-500">Add</Link>
         </nav>
 
         {children}

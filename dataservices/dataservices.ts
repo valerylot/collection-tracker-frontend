@@ -2,6 +2,8 @@ import { NewTrip, Trip } from "@/types/trips";
 
 const baseURL = "https://vlottripsapi-c8cfhsejdfcxbbf9.westus3-01.azurewebsites.net/api/trip";
 
+//the fetches happen here in dataservices
+
 export const getTrips = async (): Promise<Trip[]> => {
     const response = await fetch(baseURL);
 
