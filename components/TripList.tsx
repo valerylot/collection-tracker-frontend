@@ -1,34 +1,17 @@
 "use client";
 
-import { getTrips } from "@/dataservices/dataservices";
 import { Trip } from "@/types/trips";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import TripCard from "./TripCard";
 
-const TripList = () => {
+interface TripListProps{
+    trips: Trip[];
+}
 
-    const [trips, setTrips] = useState<Trip[]>([]);
-    const [loading, setLoading] = useState(true);
+const TripList = ({ trips }: TripListProps) => {
+
     const [error, setError] = useState("");
 
-    useEffect(() => {
-        const loadTrip = async () => {
-            try {
-                const data = await getTrips();
-
-                setTrips(data);
-                setLoading(false);
-            } catch (error) {
-                setError("Unable to load trips.")
-            }
-        };
-
-        loadTrip();
-    }, []);
-
-    if (loading) {
-        return <p>Loading trips...</p>
-    }
 
     if (error) {
         return <p>{error}</p>
