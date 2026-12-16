@@ -16,7 +16,7 @@ const AddTripForm = () => {
     const router = useRouter();
 
     //this function is what will run when the form button is pressed
-    const handleSubmit = async (event: FormEvent<HTMLFormElement>):Promise<void> => {
+    const handleSubmit = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
         event.preventDefault();
 
         const trip: NewTrip = {
@@ -42,32 +42,39 @@ const AddTripForm = () => {
     }
 
     return (
-        <div>
+        <div className="text-center">
             <form onSubmit={handleSubmit}>
                 <input
                     type="text"
                     placeholder="City"
                     onChange={(event) => setCity(event.target.value)}
                     required
+                    className="border-2 border-blue-900 p-2 rounded-lg mx-5 mb-5"
                 />
                 <input
                     type="text"
                     placeholder="Country"
                     onChange={(event) => setCountry(event.target.value)}
                     required
+                    className="border-2 border-blue-900 p-2 rounded-lg mx-5"
+
                 />
                 <input
                     type="number"
                     placeholder="Days of Visit"
                     onChange={(event) => setDays(Number(event.target.value))}
                     required
-                />
+                    className="border-2 border-blue-900 p-2 rounded-lg mx-5"
+
+                /><br/>
+                <label>Have you already visited? Check for YES </label>
                 <input
                     type="checkbox"
                     placeholder="Have Visited?"
                     onChange={(event) => setHasVisited(event.target.checked)}
-                />
-                <Button type="submit">Add Trip to Collection</Button>
+                    className="mx-2"
+                /><br/>
+                <Button type="submit" className="hover:bg-sky-600 my-5">Add Trip to Collection</Button>
             </form>
         </div>
 
