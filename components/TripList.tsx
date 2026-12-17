@@ -3,7 +3,7 @@
 import { Trip } from "@/types/trips";
 import { useState } from "react";
 import TripCard from "./TripCard";
-import { updateTrip } from "@/dataservices/dataservices";
+import { deleteTrip, updateTrip } from "@/dataservices/dataservices";
 
 interface TripListProps{
     trips: Trip[];
@@ -36,6 +36,19 @@ const TripList = ({ trips: startingTrips }: TripListProps) => {
         }
     }
 
+    const handleDelete = async (id: number) => {
+        try {
+            await deleteTrip(id);
+
+            //this filters through the list of trips and returns the trips whose id does NOT match the one that's passed through as an argument
+            const updatedTrips = trips.filter((trip) => trip.id !== id);
+
+            setTrips(updatedTrips);
+        } catch (error) {
+            setError("Unable to delete trip.");
+        }
+    }
+
 
     if (error) {
         return <p>{error}, Unable to load collection of trips.</p>
@@ -54,6 +67,7 @@ const TripList = ({ trips: startingTrips }: TripListProps) => {
                         days={trip.days}
                         hasVisited={trip.hasVisited}
                         onToggle={() => handleToggle(trip)}
+                        onDelete={() => handleDelete(trip.id)}
                     />
                 ))
             }

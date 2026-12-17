@@ -9,9 +9,10 @@ interface TripCardProps {
     days: number;
     hasVisited: boolean;
     onToggle: () => void;
+    onDelete: () => void;
 }
 
-const TripCard = ({ id, city, country, days, hasVisited, onToggle }: TripCardProps) => {
+const TripCard = ({ id, city, country, days, hasVisited, onToggle, onDelete }: TripCardProps) => {
 
 
     return (
@@ -28,7 +29,7 @@ const TripCard = ({ id, city, country, days, hasVisited, onToggle }: TripCardPro
                 <p className="text-lg">Already Visited? <span className="font-semibold">{hasVisited ? "Yes" : "No"}</span></p>
                 <div className="flex justify-between">
                     <Button onClick={onToggle} className={`h-10 font-bold ${hasVisited === true ? "bg-amber-600" : "bg-blue-500"}`}>{hasVisited ? "Mark As Not Visited" : "Mark As Visited"}</Button>
-                    <Button variant={"destructive"} className="h-10 font-bold">Delete</Button>
+                    <Button onClick={onDelete} variant={"destructive"} className="h-10 font-bold">Delete</Button>
                 </div>
             </CardContent>
         </Card>
