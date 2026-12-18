@@ -9,8 +9,8 @@ interface TripListProps{
     trips: Trip[];
 }
 
-const TripList = ({ trips: startingTrips }: TripListProps) => {
-    const [trips, setTrips] = useState<Trip[]>(startingTrips);
+const TripList = ({ trips }: TripListProps) => {
+    // const [trips, setTrips] = useState<Trip[]>(startingTrips);
     const [error, setError] = useState("");
 
     //toggles button for visited or not.  
@@ -26,9 +26,9 @@ const TripList = ({ trips: startingTrips }: TripListProps) => {
             const savedTrip = await updateTrip(trip.id, updatedTrip);
 
             // this maps through each item, if the button of the card with the id matches, it will change to the opposite of what it was
-            setTrips(trips.map((t) => 
+            trips.map((t) => 
                 t.id === trip.id ? savedTrip : t
-            ));
+            );
 
 
         } catch (error) {
@@ -37,13 +37,13 @@ const TripList = ({ trips: startingTrips }: TripListProps) => {
     }
 
     const handleDelete = async (id: number) => {
+        console.log("deleting")
         try {
             await deleteTrip(id);
 
             //this filters through the list of trips and keeps the trips whose id does NOT match the one that's passed through as an argument
-            const updatedTrips = trips.filter((trip) => trip.id !== id);
+            trips = trips.filter((trip) => trip.id !== id);
 
-            setTrips(updatedTrips);
         } catch (error) {
             setError("Unable to delete trip.");
         }

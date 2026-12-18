@@ -1,6 +1,6 @@
 "use client";
 
-import { addTrip } from "@/dataservices/dataservices";
+import { addTrip, getTrips } from "@/dataservices/dataservices";
 import { NewTrip } from "@/types/trips";
 import { useRouter } from "next/navigation";
 import { SubmitEvent, useState } from "react";
@@ -28,9 +28,9 @@ const AddTripForm = () => {
 
         try {
             const savedTrip = await addTrip(trip);
-
             //this re-routes to the homepage with the updated list and clears the form when you go back to the add page
             router.push("/");
+            router.refresh();
             setCity("");
             setCountry("");
             setDays(1);
