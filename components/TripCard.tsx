@@ -17,7 +17,7 @@ const TripCard = ({ id, city, country, days, hasVisited, onToggle, onDelete }: T
 
     return (
         /* this creates a card for each city */
-        <Card className="w-100 h-50 flex flex-col justify-between">
+        <Card className="w-auto h-auto sm:w-100 sm:h-50 flex flex-col justify-between">
             <CardHeader>
                 <CardTitle className="font-bold text-3xl">
                     {city}, {country}

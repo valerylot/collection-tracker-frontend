@@ -40,7 +40,7 @@ const TripList = ({ trips: startingTrips }: TripListProps) => {
         try {
             await deleteTrip(id);
 
-            //this filters through the list of trips and returns the trips whose id does NOT match the one that's passed through as an argument
+            //this filters through the list of trips and keeps the trips whose id does NOT match the one that's passed through as an argument
             const updatedTrips = trips.filter((trip) => trip.id !== id);
 
             setTrips(updatedTrips);
@@ -55,7 +55,7 @@ const TripList = ({ trips: startingTrips }: TripListProps) => {
     }
 
     return (
-        <div className="grid grid-cols-2 gap-10 mb-10">
+        <div className="grid sm:grid-cols-2 gap-10 mb-10">
             {
                 /* this maps through each element in the array so that each city gets its own card */
                 trips.map((trip) => (

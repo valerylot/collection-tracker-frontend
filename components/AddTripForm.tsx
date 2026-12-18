@@ -56,7 +56,7 @@ const AddTripForm = () => {
                     placeholder="Country"
                     onChange={(event) => setCountry(event.target.value)}
                     required
-                    className="border-2 border-blue-900 p-2 rounded-lg mx-5"
+                    className="border-2 border-blue-900 p-2 rounded-lg mx-5 mb-5"
 
                 />
                 <input
@@ -64,7 +64,7 @@ const AddTripForm = () => {
                     placeholder="Days of Visit"
                     onChange={(event) => setDays(Number(event.target.value))}
                     required
-                    className="border-2 border-blue-900 p-2 rounded-lg mx-5"
+                    className="border-2 border-blue-900 p-2 rounded-lg mx-5 mb-5"
 
                 /><br/>
                 <label>Have you already visited? Check for YES </label>
