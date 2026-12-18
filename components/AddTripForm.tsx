@@ -3,7 +3,7 @@
 import { addTrip } from "@/dataservices/dataservices";
 import { NewTrip } from "@/types/trips";
 import { useRouter } from "next/navigation";
-import { FormEvent, useState } from "react";
+import { SubmitEvent, useState } from "react";
 import { Button } from "./ui/button";
 
 const AddTripForm = () => {
@@ -16,7 +16,7 @@ const AddTripForm = () => {
     const router = useRouter();
 
     //this function is what will run when the form button is pressed
-    const handleSubmit = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
+    const handleSubmit = async (event: SubmitEvent<HTMLFormElement>): Promise<void> => {
         event.preventDefault();
 
         const trip: NewTrip = {
@@ -61,20 +61,23 @@ const AddTripForm = () => {
                 />
                 <input
                     type="number"
+                    min="1"
                     placeholder="Days of Visit"
                     onChange={(event) => setDays(Number(event.target.value))}
                     required
                     className="border-2 border-blue-900 p-2 rounded-lg mx-5 mb-5"
 
                 /><br/>
-                <label>Have you already visited? Check for YES </label>
-                <input
-                    type="checkbox"
-                    placeholder="Have Visited?"
-                    onChange={(event) => setHasVisited(event.target.checked)}
-                    className="mx-2"
-                /><br/>
-                <Button type="submit" className="hover:bg-sky-600 my-5">Add Trip to Collection</Button>
+                <span>Have you already visited?</span>
+                <select 
+                    className="border-2 border-blue-900 rounded-sm mx-2 p-1"
+                    value={hasVisited.toString()}
+                    onChange={(event) => setHasVisited(event.target.value === "true")}
+                >
+                    <option value="true">Yes</option>
+                    <option value="false">No</option>
+                </select><br/>
+                <Button type="submit" className="hover:bg-sky-600 my-5 bg-blue-900">Add Trip to Collection</Button>
             </form>
         </div>
 
